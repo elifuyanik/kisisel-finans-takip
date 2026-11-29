@@ -1,0 +1,41 @@
+{
+  "name": "finance-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "hooks:kur": "sh dist/Hooks/kur.sh",
+    "hooks:test": "node --test \"dist/Hooks/test/*.test.mjs\"",
+    "kontrol": "node dist/Hooks/kontrol.mjs tam",
+    "kontrol:hizli": "node dist/Hooks/kontrol.mjs hizli",
+    "kontrol:izle": "node dist/Hooks/izle.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "lucide-react": "^1.83.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

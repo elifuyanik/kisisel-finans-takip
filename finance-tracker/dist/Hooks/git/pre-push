@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git bu dosyayı her "git push" öncesinde çalıştırır. Kurulum: sh ../kur.sh
+exec sh "$(dirname -- "$0")/../calistir.sh" push-oncesi.mjs "$@"

@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/finance-tracker/dist/Hooks/calistir.sh\" claude-hook.mjs sonrasi",
+            "timeout": 120,
+            "statusMessage": "Değişiklik kontrol ediliyor"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/finance-tracker/dist/Hooks/calistir.sh\" claude-hook.mjs bitis",
+            "timeout": 400,
+            "statusMessage": "Proje kontrol ediliyor"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+# İşletim sistemi
+.DS_Store
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Kişisel Claude Code ayarları
+.claude/settings.local.json

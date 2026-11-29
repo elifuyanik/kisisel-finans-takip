@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Lokalde çalışan kişisel gelir ve gider paneli." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kese — Gelir ve Gider Paneli</title>
+    <script>
+      // İlk boyamada tema titremesin diye React'ten önce uygulanır.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('finance-tracker:theme')
+        } catch (e) {}
+        var dark =
+          saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

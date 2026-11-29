@@ -1,0 +1,106 @@
+/* Tanıtım sitesine özgü stiller. Renk token'ları panelle ortaktır (../index.css). */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.display {
+  font-family: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.container-site {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Giriş bölümünün arka planı: ince ızgara ve vurgu ışığı. */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.hero-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 20%, transparent 75%);
+}
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -18rem;
+  width: 60rem;
+  height: 36rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 28%, transparent), transparent);
+}
+
+.text-highlight {
+  color: var(--accent);
+}
+
+/* Aktif temaya uyan ekran görüntüsü gösterilir. */
+.only-dark,
+:root[data-theme='dark'] .only-light {
+  display: none;
+}
+:root[data-theme='dark'] .only-dark {
+  display: block;
+}
+
+.frame {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow:
+    0 40px 80px -40px color-mix(in oklab, var(--accent) 45%, transparent),
+    var(--shadow-card);
+  overflow: hidden;
+}
+
+.kbd {
+  display: inline-grid;
+  min-width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Sık sorulanlar */
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] .faq-icon {
+  rotate: 45deg;
+}

@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+/* Hook dosyaları sınıf taramasına girmesin. */
+@source not '../dist';
+
+/* ---- Tasarım token'ları: açık tema ---- */
+:root {
+  color-scheme: light;
+  --canvas: #f6f6f8;
+  --panel: #fbfbfc;
+  --surface: #ffffff;
+  --sunken: #f0f0f4;
+  --ink: #16161f;
+  --muted: #5d5e70;
+  --line: #e7e7ed;
+  --line-strong: #bfc0cc;
+  --accent: #4f46e5;
+  --accent-ink: #ffffff;
+  --accent-soft: #eeedfd;
+  --income: #067647;
+  --income-soft: #e6f6ee;
+  --expense: #c0341d;
+  --expense-soft: #fdece8;
+  --shadow-raised: 0 1px 2px rgb(18 18 32 / 0.06);
+  --shadow-card: 0 1px 2px rgb(18 18 32 / 0.04), 0 4px 16px -8px rgb(18 18 32 / 0.08);
+  --shadow-overlay: 0 20px 50px -16px rgb(18 18 32 / 0.35);
+
+  /* Kategori paleti: anlamsal yeşil/kırmızıdan ayrı tonlar */
+  --cat-market: #2f6fd6;
+  --cat-kira: #6a4fd0;
+  --cat-faturalar: #b07400;
+  --cat-ulasim: #0a82a3;
+  --cat-yeme-icme: #c2388c;
+  --cat-saglik: #7d2f6f;
+  --cat-eglence: #a445dc;
+  --cat-alisveris: #8d5636;
+  --cat-egitim: #34557f;
+  --cat-diger-gider: #70758c;
+  --cat-maas: #2f6fd6;
+  --cat-ek-gelir: #7a4fd0;
+  --cat-yatirim: #0a82a3;
+  --cat-hediye: #c2388c;
+  --cat-diger-gelir: #70758c;
+}
+
+/* ---- Koyu tema ---- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0b0b10;
+  --panel: #101016;
+  --surface: #15151d;
+  --sunken: #1f1f2a;
+  --ink: #ededf3;
+  --muted: #a2a3b5;
+  --line: #26262f;
+  --line-strong: #454556;
+  --accent: #918bff;
+  --accent-ink: #0e0d28;
+  --accent-soft: #23214a;
+  --income: #46d393;
+  --income-soft: #102f23;
+  --expense: #ff8a70;
+  --expense-soft: #3a1c17;
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-overlay: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+
+  --cat-market: #6aa3ff;
+  --cat-kira: #a28dff;
+  --cat-faturalar: #f2b83e;
+  --cat-ulasim: #45c7e8;
+  --cat-yeme-icme: #f478c0;
+  --cat-saglik: #c97fba;
+  --cat-eglence: #d69aff;
+  --cat-alisveris: #d29a76;
+  --cat-egitim: #92b4e0;
+  --cat-diger-gider: #9ca1ba;
+  --cat-maas: #6aa3ff;
+  --cat-ek-gelir: #a98dff;
+  --cat-yatirim: #45c7e8;
+  --cat-hediye: #f478c0;
+  --cat-diger-gelir: #9ca1ba;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-card: var(--shadow-card);
+  --shadow-overlay: var(--shadow-overlay);
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+    min-width: 20rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+
+  .section-title {
+    @apply text-[0.9375rem] font-semibold tracking-tight;
+  }
+  .section-sub {
+    @apply mt-0.5 text-[0.8125rem] text-muted;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[0.8125rem] font-medium;
+  }
+
+  .input {
+    @apply w-full min-w-0 rounded-control border border-line bg-surface px-3 py-2 text-sm text-ink shadow-raised transition-[border-color,box-shadow,width];
+    min-height: 2.5rem;
+  }
+  .input::placeholder {
+    color: color-mix(in oklab, var(--muted) 75%, transparent);
+  }
+  .input:hover {
+    border-color: var(--line-strong);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--expense);
+  }
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .input-sm {
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+  }
+  /* iOS, 16px'ten küçük alanlara odaklanınca sayfayı yakınlaştırır. */
+  @media (pointer: coarse) {
+    .input {
+      font-size: 1rem;
+    }
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-control px-4 text-[0.8125rem] font-semibold whitespace-nowrap transition active:scale-[0.97];
+  }
+  .btn-sm {
+    @apply min-h-9 px-3;
+  }
+  .btn-primary {
+    @apply bg-accent text-accent-ink shadow-raised hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface text-ink hover:border-line-strong hover:bg-sunken;
+  }
+  .btn-danger {
+    @apply bg-expense text-surface hover:brightness-110;
+  }
+
+  .icon-btn {
+    @apply grid size-8 shrink-0 cursor-pointer place-items-center rounded-control text-muted transition hover:bg-sunken hover:text-ink active:scale-90 disabled:cursor-default disabled:opacity-30;
+  }
+}
+
+@utility capitalize-first {
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+/* Tema seçici yalnızca ikon gösterir; dar ekranda sıkışır. */
+.theme-toggle span {
+  padding-inline: 0.5rem;
+}
+
+/* ---- Mikro etkileşimler ---- */
+.row {
+  animation: row-in 280ms ease-out both;
+}
+.row-leaving {
+  animation: row-out 220ms ease-in both;
+}
+.toast {
+  animation: rise 240ms ease-out both;
+}
+.dialog[open] {
+  animation: rise 200ms ease-out;
+}
+.dialog::backdrop {
+  background: rgb(10 11 28 / 0.55);
+  backdrop-filter: blur(3px);
+}
+.drawer[open] {
+  animation: slide-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+@keyframes row-out {
+  to {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

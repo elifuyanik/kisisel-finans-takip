@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Kese: gelir ve giderlerini tarayıcında takip et. Hesap gerekmez, veriler cihazında kalır." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kese — Paran nereye gidiyor, tek bakışta gör</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Kese — Kişisel finans paneli" />
+    <meta property="og:description" content="Gelir ve giderlerini tarayıcında takip et. Hesap gerekmez." />
+    <script>
+      // İlk boyamada tema titremesin diye React'ten önce uygulanır.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('finance-tracker:theme')
+        } catch (e) {}
+        var dark =
+          saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/site/main.tsx"></script>
+  </body>
+</html>
